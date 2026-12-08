@@ -1,0 +1,137 @@
+/* Opening cover: the sprigs settle into the same diagonal corners as the original invitation. */
+.wheat-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--olive);
+  color: #f1eddb;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.75s ease;
+}
+.corner-wheat {
+  position: absolute;
+  display: block;
+  width: 112px;
+  height: 144px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    left 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
+    top 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
+    width 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
+    height 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
+    transform 1.45s cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.wheat-left {
+  left: calc(50% - 126px);
+  top: calc(50% - 92px);
+  transform: rotate(-3deg);
+}
+.wheat-right {
+  left: calc(50% + 12px);
+  top: calc(50% - 92px);
+  transform: rotate(3deg);
+}
+.opening-hint {
+  position: absolute;
+  top: calc(50% + 90px);
+  left: 20px;
+  right: 20px;
+  margin: 0;
+  color: #f1eddb;
+  font-size: 24px;
+  font-style: italic;
+  letter-spacing: 0.035em;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+.wheat-intro.is-open {
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+  cursor: default;
+}
+.wheat-intro.is-open .opening-hint {
+  opacity: 0;
+}
+.wheat-intro.is-open .wheat-left {
+  left: -82px;
+  top: -44px;
+  width: 210px;
+  height: 269px;
+  transform: rotate(-8deg);
+}
+.wheat-intro.is-open .wheat-right {
+  left: calc(100% - 190px);
+  top: calc(100% - 285px);
+  width: 210px;
+  height: 269px;
+  transform: rotate(8deg);
+}
+.wheat-intro:focus-visible {
+  outline: 2px solid #f1eddb;
+  outline-offset: -10px;
+}
+.content {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+.card.is-open .content {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.8s ease 0.25s,
+    transform 0.8s ease 0.25s;
+}
+@media (max-width: 520px) {
+  .wheat-intro {
+    overflow: hidden;
+  }
+  .corner-wheat {
+    width: 78px;
+    height: 100px;
+    stroke-width: 1.1;
+  }
+  .wheat-left {
+    left: calc(50% - 91px);
+    top: calc(43% - 66px);
+  }
+  .wheat-right {
+    left: calc(50% + 9px);
+    top: calc(43% - 66px);
+  }
+  .opening-hint {
+    top: calc(43% + 71px);
+    /* font-size: 13px; */
+  }
+  .wheat-intro.is-open .wheat-left {
+    left: -58px;
+    top: -34px;
+    width: 158px;
+    height: 202px;
+    transform: rotate(-8deg);
+  }
+  .wheat-intro.is-open .wheat-right {
+    left: calc(100% - 143px);
+    top: calc(100% - 205px);
+    width: 158px;
+    height: 202px;
+    transform: rotate(8deg);
+  }
+}

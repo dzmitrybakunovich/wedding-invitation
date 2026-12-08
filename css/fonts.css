@@ -1,0 +1,19 @@
+/*
+  Put the font files in ../fonts/ using these exact names.
+  GitHub Pages paths are case-sensitive.
+*/
+@font-face {
+  font-family: "Gabriola";
+  src: url("../fonts/gabriola.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atziluth";
+  src: url("../fonts/atziluth.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}

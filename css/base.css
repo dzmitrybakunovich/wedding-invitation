@@ -1,0 +1,237 @@
+button {
+  font: inherit;
+}
+:root {
+  --olive: #505e3e;
+  /* --olive-deep: #414b32; */
+  --ivory: #f4f0df;
+  --muted: #d9d7c5;
+  --wine: #542d2c;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #e8e6df;
+  color: var(--ivory);
+  font-family: "Gabriola", Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(620px, 100%);
+  min-height: 820px;
+  padding: 76px 76px 66px;
+  background: var(--olive);
+  text-align: center;
+  box-shadow: 0 14px 40px #24271e25;
+}
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 410px;
+  margin: 0 auto;
+}
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #e6e2d2;
+}
+h1 {
+  margin: 0 0 62px;
+  /* font-family: "Atziluth", serif; */
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.intro {
+  margin: 0 auto;
+  max-width: 350px;
+  font-size: 20px;
+  line-height: 1.55;
+  color: #fff;
+  text-align: justify;
+  hyphens: auto;
+}
+.dress-note {
+  color: #fff;
+  text-align: justify;
+  hyphens: auto;
+}
+.wheat-stalk {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wine-art {
+  width: 76px;
+  height: 150px;
+  margin: 22px auto 18px;
+  display: block;
+  color: #fff;
+  fill: #fff;
+}
+.divider {
+  width: 42px;
+  height: 1px;
+  margin: 25px auto 24px;
+  background: #fff;
+}
+.dress-note {
+  max-width: 350px;
+  margin: 0 auto 27px;
+  font-size: 20px;
+  line-height: 1.55;
+  color: #fff;
+}
+.palette {
+  margin: 0 auto 25px;
+}
+.palette h2 {
+  margin: 0 0 13px;
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.swatch {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1px solid #f5f0df70;
+  box-shadow: 0 1px 4px #20271930;
+}
+.swatch.base {
+  width: 40px;
+  height: 40px;
+  border-width: 2px;
+  border-color: #f5f0dfb8;
+}
+.swatch.black {
+  background: #171916;
+}
+.swatch.white {
+  background: #f8f6ed;
+}
+.swatch.sand {
+  background: #c8b99a;
+}
+.swatch.sage {
+  background: #92987a;
+}
+.swatch.taupe {
+  background: #817568;
+}
+.swatch.cocoa {
+  background: #665448;
+}
+@media (max-width: 520px) {
+  body {
+    padding: 0;
+    background: var(--olive);
+  }
+  .card {
+    width: 100%;
+    min-height: 100svh;
+    padding: 70px 34px 58px;
+    box-shadow: none;
+  }
+  .content {
+    max-width: 390px;
+  }
+  /* h1 {
+    font-size: 38px;
+    margin-bottom: 30px;
+  }
+  .intro {
+    font-size: 15px;
+  } */
+  .wine-art {
+    height: 132px;
+    margin: 18px auto;
+  }
+  /* .dress-note {
+    font-size: 14px;
+  }
+  .palette h2 {
+    font-size: 20px;
+  } */
+  .swatch {
+    width: 32px;
+    height: 32px;
+    gap: 9px;
+  }
+}
+@media print {
+  @page {
+    size: 148mm 210mm;
+    margin: 0;
+  }
+  body {
+    padding: 0;
+    background: var(--olive);
+  }
+  .card {
+    width: 148mm;
+    height: 210mm;
+    min-height: 210mm;
+    box-shadow: none;
+    padding: 17mm 16mm;
+  }
+}
+
+/* Center all invitation content */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content {
+  width: 100%;
+  max-width: 410px;
+  margin: auto;
+  text-align: center;
+}
+
+/* Center all text */
+.intro,
+.dress-note {
+  text-align: center;
+  text-align-last: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Center decorative elements */
+.wine-art,
+.divider {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.swatches {
+  justify-content: center;
+}
