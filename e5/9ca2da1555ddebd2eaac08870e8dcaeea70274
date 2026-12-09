@@ -1,0 +1,16 @@
+README.md
+  h_81222c0b4faa38 93-96
+index.html
+  h_81222c0b4faa38 15-19,136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e59ca2da1555ddebd2eaac08870e8dcaeea70274",
+  "prompts": {},
+  "humans": {
+    "h_81222c0b4faa38": {
+      "author": "Dzmitry Bakunovich <dzmitry.bakunovich@ventionteams.com>"
+    }
+  }
+}
