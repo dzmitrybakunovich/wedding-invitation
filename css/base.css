@@ -17,7 +17,11 @@ body {
   min-height: 100%;
 }
 body {
+  /* svh, not vh: on phones 100vh is the height with the browser bars hidden,
+     so centring the card in it pushed the card ~50px down at load (a gap
+     above the top sprig, the bottom sprig hidden under the toolbar). */
   min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   place-items: center;
   padding: 24px;
