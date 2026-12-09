@@ -12,11 +12,18 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="./fonts/atziluth.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <!-- ?v=N: bump N whenever a CSS or JS file changes, so phones that
          already opened the page fetch the new file instead of a cached one. -->
-    <link rel="stylesheet" href="./css/fonts.css?v=3" />
-    <link rel="stylesheet" href="./css/base.css?v=3" />
-    <link rel="stylesheet" href="./css/opening.css?v=3" />
+    <link rel="stylesheet" href="./css/fonts.css?v=6" />
+    <link rel="stylesheet" href="./css/base.css?v=6" />
+    <link rel="stylesheet" href="./css/opening.css?v=6" />
   </head>
   <body>
     <main class="card" aria-label="Детали свадебного приглашения">
@@ -26,57 +33,28 @@
         aria-label="Открыть приглашение"
         aria-expanded="false"
         aria-controls="invitation-content"
-        title="Нажмите, чтобы открыть"
       >
-        <svg
-          class="corner-wheat wheat-left"
-          viewBox="15 8 70 90"
-          role="img"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <g
-            fill="none"
-            stroke="#f1eddb"
-            stroke-width="1.05"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M69 91C61 68 47 43 29 15" />
-            <path d="M42 37C30 38 23 31 24 22C35 23 41 29 42 37Z" />
-            <path d="M48 48C36 49 29 42 30 33C41 34 47 40 48 48Z" />
-            <path d="M55 61C43 61 36 54 38 45C49 47 54 53 55 61Z" />
-            <path d="M39 32C42 22 50 18 58 22C54 32 47 36 39 32Z" />
-            <path d="M47 46C52 36 61 34 68 39C62 49 55 51 47 46Z" />
-            <path d="M55 60C62 51 71 51 77 57C70 66 62 67 55 60Z" />
-            <path d="M69 91C60 80 53 73 47 66" />
-          </g>
-        </svg>
-        <svg
-          class="corner-wheat wheat-right"
-          viewBox="55 8 70 90"
-          role="img"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <g
-            fill="none"
-            stroke="#f1eddb"
-            stroke-width="1.05"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M71 91C79 68 93 43 111 15" />
-            <path d="M98 37C110 38 117 31 116 22C105 23 99 29 98 37Z" />
-            <path d="M92 48C104 49 111 42 110 33C99 34 93 40 92 48Z" />
-            <path d="M85 61C97 61 104 54 102 45C91 47 86 53 85 61Z" />
-            <path d="M101 32C98 22 90 18 82 22C86 32 93 36 101 32Z" />
-            <path d="M93 46C88 36 79 34 72 39C78 49 85 51 93 46Z" />
-            <path d="M85 60C78 51 69 51 63 57C70 66 78 67 85 60Z" />
-            <path d="M71 91C80 80 87 73 93 66" />
-          </g>
-        </svg>
-        <span class="opening-hint">Нажмите, чтобы открыть</span>
+        <!-- Hand-drawn wheat clusters for the top-left and bottom-right corners. -->
+        <span class="corner-wheat wheat-top-left" aria-hidden="true">
+          <img
+            src="./images/wheat-top-left.webp"
+            width="760"
+            height="1034"
+            alt=""
+            fetchpriority="high"
+          />
+        </span>
+        <span class="corner-wheat wheat-bottom-right" aria-hidden="true">
+          <img
+            src="./images/wheat-bottom-right.webp"
+            width="659"
+            height="1145"
+            alt=""
+            fetchpriority="high"
+          />
+        </span>
+        <span class="monogram" aria-hidden="true">D&amp;P</span>
+        <span class="opening-hint">открыть</span>
       </button>
       <div class="content" id="invitation-content">
         <!-- <h1>ДЕТАЛИ</h1> -->
@@ -133,6 +111,6 @@
         </section>
       </div>
     </main>
-    <script src="./js/main.js?v=3" defer></script>
+    <script src="./js/main.js?v=6" defer></script>
   </body>
 </html>

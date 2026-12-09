@@ -17,8 +17,14 @@
 
 @font-face {
   font-family: "Atziluth";
-  src: url("../fonts/atziluth.ttf") format("truetype");
+  /* Used only for the initials on the start screen. atziluth.woff2 (~10 KB)
+     holds just the capital letters A–Z and "&" from atziluth.ttf (100 KB).
+     "block" keeps the initials hidden for the moment the font takes to load
+     rather than flashing them in a fallback font. */
+  src:
+    url("../fonts/atziluth.woff2") format("woff2"),
+    url("../fonts/atziluth.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
 }

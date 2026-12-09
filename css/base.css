@@ -19,7 +19,7 @@ body {
 body {
   /* svh, not vh: on phones 100vh is the height with the browser bars hidden,
      so centring the card in it pushed the card ~50px down at load (a gap
-     above the top sprig, the bottom sprig hidden under the toolbar). */
+     above the top corner art, the bottom one hidden under the toolbar). */
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
@@ -36,10 +36,24 @@ body {
   overflow: hidden;
   width: min(620px, 100%);
   min-height: 820px;
-  padding: 76px 76px 66px;
   background: var(--olive);
   text-align: center;
   box-shadow: 0 14px 40px #24271e25;
+  /* Wheat corners (opening.css): the top-left cluster's width once the card is
+     open and on the start screen, and how far the clusters run past the edges.
+     The paddings keep the open-state clusters clear of the text (checked
+     against the drawing itself, not its bounding box). In windows narrower
+     than 640px the clusters shrink with the card, and on the start screen
+     also in short windows, so the text and initials stay clear. */
+  --wheat: min(290px, 100vw - 350px);
+  --wheat-cover: min(370px, 70px + 50vh, 100vw - 240px);
+  --bleed: 8px;
+  padding: 170px 76px 120px;
+}
+@supports (height: 100svh) {
+  .card {
+    --wheat-cover: min(370px, 70px + 50svh, 100vw - 240px);
+  }
 }
 .content {
   position: relative;
@@ -157,16 +171,34 @@ h1 {
     background: var(--olive);
   }
   .card {
-    /* Width of the open-state corner sprigs (used in opening.css). They shrink
-       on shorter screens; the top/bottom padding reserves room for them so they
-       never cross the text — if it still doesn't fit, the card scrolls.
-       Each sprig reaches 0.93 × --sprig into the card; +16px gap. The bottom
-       is 25px less because .palette already has a 25px bottom margin. */
-    --sprig: clamp(110px, (100vh - 516px) / 1.86, 158px);
+    /* Open-state wheat: the top-left cluster sits above the text and the
+       bottom-right one below it, with paddings measured against the drawing
+       itself (16px clear of the text). If it still doesn't fit, the card
+       scrolls.
+       - Top padding: 1.2 × --wheat.
+       - Bottom padding: --wheat-low × --wheat. How far the bottom-right
+         cluster reaches up beside the last lines depends on the screen width,
+         so --wheat-low and the largest width, --wheat-max, come in bands
+         (below; measured with 8px clear at the sides too, as lines can wrap a
+         little differently on phones).
+       - --wheat is the largest width from 100px to --wheat-max that fits the
+         screen height: (height - --wheat-text) / (1.2 + --wheat-low),
+         --wheat-text being about the text's height at that screen width. */
+    --wheat-low: 0.6;
+    --wheat-text: 480px;
+    --wheat-max: 170px;
+    --wheat: clamp(
+      100px,
+      (100vh - var(--wheat-text)) / (1.2 + var(--wheat-low)),
+      var(--wheat-max)
+    );
+    /* On the start screen: up to 60% of the screen width (as in the original
+       drawing), smaller on short screens so the initials stay clear. */
+    --wheat-cover: min(60vw, (100vh - 250px) / 1.9);
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-    padding: calc(var(--sprig) * 0.93 + 16px) 34px calc(var(--sprig) * 0.93 - 9px);
+    padding: calc(var(--wheat) * 1.2) 34px calc(var(--wheat) * var(--wheat-low));
     box-shadow: none;
   }
   .content {
@@ -198,10 +230,38 @@ h1 {
     height: 32px;
   }
 }
+@media (max-width: 399px) {
+  .card {
+    --wheat-text: 510px;
+  }
+}
+@media (max-width: 384px) {
+  .card {
+    --wheat-low: 0.55;
+    --wheat-max: 150px;
+  }
+}
+@media (max-width: 374px) {
+  .card {
+    --wheat-max: 140px;
+  }
+}
+@media (max-width: 369px) {
+  .card {
+    --wheat-low: 1;
+    --wheat-text: 545px;
+    --wheat-max: 170px;
+  }
+}
 @supports (height: 100svh) {
   @media (max-width: 520px) {
     .card {
-      --sprig: clamp(110px, (100svh - 516px) / 1.86, 158px);
+      --wheat: clamp(
+        100px,
+        (100svh - var(--wheat-text)) / (1.2 + var(--wheat-low)),
+        var(--wheat-max)
+      );
+      --wheat-cover: min(60vw, (100svh - 250px) / 1.9);
     }
   }
 }

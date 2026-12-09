@@ -1,4 +1,5 @@
-/* Opening cover: the sprigs settle into the same diagonal corners as the original invitation. */
+/* Opening cover: two hand-drawn wheat clusters frame the initials, then shrink
+   back into the top-left and bottom-right corners when the card is opened. */
 .wheat-intro {
   position: absolute;
   inset: 0;
@@ -21,78 +22,250 @@
   opacity: 1;
   transition: background-color 0.75s ease;
 }
+/* The clusters are images (images/wheat-*.webp) anchored in their corners and
+   sized by --wheat-cover on the start screen and --wheat once open (both set on
+   .card in base.css; they are the top-left cluster's width, the bottom-right
+   one is drawn at the same scale). Their cut edges (stems, one ear tip) sit
+   --bleed outside the card, so they never show, even while swaying.
+   On the start screen the bottom-right cluster stands on the bottom of the
+   visible screen rather than of the card, which can be taller (short phones,
+   short windows); 24px = body padding above the card. */
 .corner-wheat {
   position: absolute;
   display: block;
-  width: 112px;
-  height: 144px;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.05;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: var(--wheat-cover);
+  pointer-events: none;
   transition:
-    left 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
-    top 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
     width 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
-    height 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
-    transform 1.45s cubic-bezier(0.2, 0.72, 0.2, 1);
+    top 1.45s cubic-bezier(0.2, 0.72, 0.2, 1);
 }
-/* The cover is centred on the card, or on the visible screen when the card is
-   taller than it (landscape phones, short windows), so the hint is never
-   below the fold. 24px = body padding above the card. */
-.wheat-left {
-  left: calc(50% - 126px);
-  top: calc(min(50%, 50vh - 24px) - 92px);
-  top: calc(min(50%, 50svh - 24px) - 92px);
-  transform: rotate(-3deg);
+.corner-wheat img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.wheat-right {
-  left: calc(50% + 12px);
-  top: calc(min(50%, 50vh - 24px) - 92px);
-  top: calc(min(50%, 50svh - 24px) - 92px);
-  transform: rotate(3deg);
+.wheat-top-left {
+  top: calc(var(--bleed) * -1);
+  left: calc(var(--bleed) * -1);
 }
+/* 0.8671 and 1.5066: the bottom-right image's width and height relative to
+   the top-left image's width at the same scale (659 and 1145 px vs 760 px). */
+.wheat-bottom-right {
+  right: calc(var(--bleed) * -1);
+  width: calc(var(--wheat-cover) * 0.8671);
+  top: calc(min(100%, 100vh - 24px) - var(--wheat-cover) * 1.5066 + var(--bleed));
+  top: calc(min(100%, 100svh - 24px) - var(--wheat-cover) * 1.5066 + var(--bleed));
+}
+/* The couple's initials in the middle of the start screen. It is centred on
+   the card, or on the visible screen when the card is taller than it, so the
+   hint below is never below the fold. The padding keeps the P's flourish (it
+   reaches past the last letter) inside the box, so the mask used by the
+   writing animation doesn't clip it; the uneven sides keep the ink centred. */
+.monogram {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: max-content;
+  top: calc(min(50%, 50vh - 24px) - 14px);
+  top: calc(min(50%, 50svh - 24px) - 14px);
+  margin: -0.55em auto 0;
+  padding: 0.1em 0.3em 0.1em 0.12em;
+  color: #f1eddb;
+  font-family: "Atziluth", "Gabriola", Georgia, serif;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    opacity 0.4s ease,
+    transform 0.7s ease;
+}
+/* A quiet cue under the initials: the word "открыть" in spaced lowercase
+   letters over a short line, like an envelope's tab. text-indent matches the
+   letter-spacing that follows the last letter, so the word stays centred. */
 .opening-hint {
   position: absolute;
-  top: calc(min(50%, 50vh - 24px) + 90px);
-  top: calc(min(50%, 50svh - 24px) + 90px);
+  top: calc(min(50%, 50vh - 24px) + 40px);
+  top: calc(min(50%, 50svh - 24px) + 40px);
   left: 20px;
   right: 20px;
   margin: 0;
   color: #f1eddb;
-  font-size: 24px;
-  font-style: italic;
-  letter-spacing: 0.035em;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
   text-align: center;
   opacity: 1;
   transition: opacity 0.25s ease;
 }
+.opening-hint::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin: 12px auto 0;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Start screen motion: each cluster grows in from where its stems leave the
+   card, then sways as if in a light breeze; the initials are written, then
+   the hint fades in and the line under it slowly breathes. It all stops once the card is opened (see
+   the .is-open rules below). The masks live only in the keyframes, so nothing
+   is masked once the growing has finished. */
+.corner-wheat img {
+  transition: transform 0.6s ease;
+}
+.wheat-top-left img {
+  /* Sway around the bottom of the cut stems, on the left edge. */
+  transform-origin: 0 100%;
+  animation:
+    wheat-grow-top-left 1.5s ease-in-out 0.1s backwards,
+    wheat-sway 4.6s ease-in-out infinite alternate both;
+}
+.wheat-bottom-right img {
+  /* Sway around where the stems leave the bottom edge. */
+  transform-origin: 60% 100%;
+  animation:
+    wheat-grow-bottom-right 1.5s ease-in-out 0.4s backwards,
+    wheat-sway 4.6s ease-in-out -1.6s infinite alternate both;
+}
+.opening-hint {
+  animation: hint-in 0.9s ease 1.9s backwards;
+}
+.opening-hint::after {
+  animation: hint-line 3.6s ease-in-out 2.8s infinite;
+}
+/* The initials appear left to right, as if being written, while the leaves
+   open. Only the mask is animated, not opacity, so the fade-out on tap below
+   still runs as a transition. */
+.monogram {
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: monogram-write 1.4s ease-in-out 0.9s both;
+}
+@keyframes monogram-write {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+/* A soft edge sweeps from the stems to the ears: bottom-left to top-right for
+   the top-left cluster, bottom to top for the bottom-right one. */
+@keyframes wheat-grow-top-left {
+  from {
+    -webkit-mask-image: linear-gradient(45deg, #000 40%, transparent 60%);
+    mask-image: linear-gradient(45deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 250% 250%;
+    mask-size: 250% 250%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-image: linear-gradient(45deg, #000 40%, transparent 60%);
+    mask-image: linear-gradient(45deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 250% 250%;
+    mask-size: 250% 250%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+}
+@keyframes wheat-grow-bottom-right {
+  from {
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    -webkit-mask-size: 100% 250%;
+    mask-size: 100% 250%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    -webkit-mask-size: 100% 250%;
+    mask-size: 100% 250%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+}
+@keyframes wheat-sway {
+  from {
+    transform: rotate(-0.8deg);
+  }
+  to {
+    transform: rotate(0.8deg);
+  }
+}
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes hint-line {
+  50% {
+    transform: scaleX(0.4);
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corner-wheat img,
+  .monogram {
+    animation: none;
+  }
+  .opening-hint {
+    animation: hint-in 0.9s ease backwards;
+  }
+  .opening-hint::after {
+    animation: none;
+  }
+}
+
 .wheat-intro.is-open {
   z-index: 1;
   background: transparent;
   pointer-events: none;
   cursor: default;
 }
+.wheat-intro.is-open .opening-hint,
+.wheat-intro.is-open .opening-hint::after {
+  animation: none;
+}
 .wheat-intro.is-open .opening-hint {
   opacity: 0;
 }
-.wheat-intro.is-open .wheat-left {
-  left: -82px;
-  top: -44px;
-  width: 210px;
-  height: 269px;
-  transform: rotate(-8deg);
+.wheat-intro.is-open .monogram {
+  animation: none;
+  opacity: 0;
+  transform: scale(1.08);
 }
-/* Low enough that the cut end of its stem runs off the bottom edge (by about
-   as much as the top-left sprig runs off the top) instead of floating. */
-.wheat-intro.is-open .wheat-right {
-  left: calc(100% - 190px);
-  top: calc(100% - 226px);
-  width: 210px;
-  height: 269px;
-  transform: rotate(8deg);
+/* Stop swaying and shrink into the corners, making room for the text. */
+.wheat-intro.is-open .corner-wheat img {
+  animation: none;
+}
+.wheat-intro.is-open .wheat-top-left {
+  width: var(--wheat);
+}
+.wheat-intro.is-open .wheat-bottom-right {
+  width: calc(var(--wheat) * 0.8671);
+  top: calc(100% - var(--wheat) * 1.5066 + var(--bleed));
 }
 .wheat-intro:focus-visible {
   outline: 2px solid #f1eddb;
@@ -109,50 +282,26 @@
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
-  /* Delay lets the sprigs fly past the text before it fades in. */
+  /* Delay lets the wheat draw back from the text before it fades in. */
   transition:
-    opacity 0.8s ease 0.55s,
-    transform 0.8s ease 0.55s;
+    opacity 0.8s ease 0.7s,
+    transform 0.8s ease 0.7s;
 }
 @media (max-width: 520px) {
   .wheat-intro {
     overflow: hidden;
   }
-  .corner-wheat {
-    width: 78px;
-    height: 100px;
-    stroke-width: 1.1;
+  .wheat-bottom-right {
+    top: calc(min(100%, 100vh) - var(--wheat-cover) * 1.5066 + var(--bleed));
+    top: calc(min(100%, 100svh) - var(--wheat-cover) * 1.5066 + var(--bleed));
   }
-  .wheat-left {
-    left: calc(50% - 91px);
-    top: calc(min(43%, 43vh) - 66px);
-    top: calc(min(43%, 43svh) - 66px);
-  }
-  .wheat-right {
-    left: calc(50% + 9px);
-    top: calc(min(43%, 43vh) - 66px);
-    top: calc(min(43%, 43svh) - 66px);
+  .monogram {
+    top: calc(min(46%, 46vh) - 10px);
+    top: calc(min(46%, 46svh) - 10px);
+    font-size: 56px;
   }
   .opening-hint {
-    top: calc(min(43%, 43vh) + 71px);
-    top: calc(min(43%, 43svh) + 71px);
-    /* font-size: 13px; */
-  }
-  /* --sprig is set on .card in base.css; at 158px the top-left sprig matches
-     the original 158×202 sprig at (-58, -34). The bottom-right one sits low
-     enough that its stem runs off the bottom edge (see the desktop rule). */
-  .wheat-intro.is-open .wheat-left {
-    left: calc(var(--sprig) * -0.367);
-    top: calc(var(--sprig) * -0.215);
-    width: var(--sprig);
-    height: calc(var(--sprig) * 1.28);
-    transform: rotate(-8deg);
-  }
-  .wheat-intro.is-open .wheat-right {
-    left: calc(100% - var(--sprig) * 0.905);
-    top: calc(100% - var(--sprig) * 1.088);
-    width: var(--sprig);
-    height: calc(var(--sprig) * 1.28);
-    transform: rotate(8deg);
+    top: calc(min(46%, 46vh) + 34px);
+    top: calc(min(46%, 46svh) + 34px);
   }
 }
