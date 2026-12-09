@@ -4,7 +4,12 @@
 */
 @font-face {
   font-family: "Gabriola";
-  src: url("../fonts/gabriola.ttf") format("truetype");
+  /* gabriola.woff2 (~50 KB) is a subset of gabriola.ttf (1.8 MB): Latin,
+     Cyrillic and punctuation, without the stylistic sets the page doesn't use.
+     Browsers without WOFF2 support fall back to the full TTF. */
+  src:
+    url("../fonts/gabriola.woff2") format("woff2"),
+    url("../fonts/gabriola.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;

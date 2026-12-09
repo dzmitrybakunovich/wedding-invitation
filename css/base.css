@@ -153,9 +153,16 @@ h1 {
     background: var(--olive);
   }
   .card {
+    /* Width of the open-state corner sprigs (used in opening.css). They shrink
+       on shorter screens; the top/bottom padding reserves room for them so they
+       never cross the text — if it still doesn't fit, the card scrolls.
+       Each sprig reaches 0.93 × --sprig into the card; +16px gap. The bottom
+       is 25px less because .palette already has a 25px bottom margin. */
+    --sprig: clamp(110px, (100vh - 516px) / 1.86, 158px);
     width: 100%;
+    min-height: 100vh;
     min-height: 100svh;
-    padding: 70px 34px 58px;
+    padding: calc(var(--sprig) * 0.93 + 16px) 34px calc(var(--sprig) * 0.93 - 9px);
     box-shadow: none;
   }
   .content {
@@ -178,10 +185,20 @@ h1 {
   .palette h2 {
     font-size: 20px;
   } */
+  .swatches {
+    /* Keeps all six swatches on one row down to 320px-wide screens. */
+    gap: min(9px, 2.5vw);
+  }
   .swatch {
     width: 32px;
     height: 32px;
-    gap: 9px;
+  }
+}
+@supports (height: 100svh) {
+  @media (max-width: 520px) {
+    .card {
+      --sprig: clamp(110px, (100svh - 516px) / 1.86, 158px);
+    }
   }
 }
 @media print {

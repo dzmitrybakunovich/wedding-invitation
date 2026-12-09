@@ -13,6 +13,12 @@
   color: #f1eddb;
   cursor: pointer;
   overflow: hidden;
+  -webkit-appearance: none;
+  appearance: none;
+  /* The button covers the whole card: no grey/blue flash on tap. */
+  -webkit-tap-highlight-color: transparent;
+  /* Stay fully opaque after it is disabled on open. */
+  opacity: 1;
   transition: background-color 0.75s ease;
 }
 .corner-wheat {
@@ -33,19 +39,25 @@
     height 1.45s cubic-bezier(0.2, 0.72, 0.2, 1),
     transform 1.45s cubic-bezier(0.2, 0.72, 0.2, 1);
 }
+/* The cover is centred on the card, or on the visible screen when the card is
+   taller than it (landscape phones, short windows), so the hint is never
+   below the fold. 24px = body padding above the card. */
 .wheat-left {
   left: calc(50% - 126px);
-  top: calc(50% - 92px);
+  top: calc(min(50%, 50vh - 24px) - 92px);
+  top: calc(min(50%, 50svh - 24px) - 92px);
   transform: rotate(-3deg);
 }
 .wheat-right {
   left: calc(50% + 12px);
-  top: calc(50% - 92px);
+  top: calc(min(50%, 50vh - 24px) - 92px);
+  top: calc(min(50%, 50svh - 24px) - 92px);
   transform: rotate(3deg);
 }
 .opening-hint {
   position: absolute;
-  top: calc(50% + 90px);
+  top: calc(min(50%, 50vh - 24px) + 90px);
+  top: calc(min(50%, 50svh - 24px) + 90px);
   left: 20px;
   right: 20px;
   margin: 0;
@@ -73,9 +85,11 @@
   height: 269px;
   transform: rotate(-8deg);
 }
+/* Low enough that the cut end of its stem runs off the bottom edge (by about
+   as much as the top-left sprig runs off the top) instead of floating. */
 .wheat-intro.is-open .wheat-right {
   left: calc(100% - 190px);
-  top: calc(100% - 285px);
+  top: calc(100% - 226px);
   width: 210px;
   height: 269px;
   transform: rotate(8deg);
@@ -95,9 +109,10 @@
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
+  /* Delay lets the sprigs fly past the text before it fades in. */
   transition:
-    opacity 0.8s ease 0.25s,
-    transform 0.8s ease 0.25s;
+    opacity 0.8s ease 0.55s,
+    transform 0.8s ease 0.55s;
 }
 @media (max-width: 520px) {
   .wheat-intro {
@@ -110,28 +125,34 @@
   }
   .wheat-left {
     left: calc(50% - 91px);
-    top: calc(43% - 66px);
+    top: calc(min(43%, 43vh) - 66px);
+    top: calc(min(43%, 43svh) - 66px);
   }
   .wheat-right {
     left: calc(50% + 9px);
-    top: calc(43% - 66px);
+    top: calc(min(43%, 43vh) - 66px);
+    top: calc(min(43%, 43svh) - 66px);
   }
   .opening-hint {
-    top: calc(43% + 71px);
+    top: calc(min(43%, 43vh) + 71px);
+    top: calc(min(43%, 43svh) + 71px);
     /* font-size: 13px; */
   }
+  /* --sprig is set on .card in base.css; at 158px the top-left sprig matches
+     the original 158×202 sprig at (-58, -34). The bottom-right one sits low
+     enough that its stem runs off the bottom edge (see the desktop rule). */
   .wheat-intro.is-open .wheat-left {
-    left: -58px;
-    top: -34px;
-    width: 158px;
-    height: 202px;
+    left: calc(var(--sprig) * -0.367);
+    top: calc(var(--sprig) * -0.215);
+    width: var(--sprig);
+    height: calc(var(--sprig) * 1.28);
     transform: rotate(-8deg);
   }
   .wheat-intro.is-open .wheat-right {
-    left: calc(100% - 143px);
-    top: calc(100% - 205px);
-    width: 158px;
-    height: 202px;
+    left: calc(100% - var(--sprig) * 0.905);
+    top: calc(100% - var(--sprig) * 1.088);
+    width: var(--sprig);
+    height: calc(var(--sprig) * 1.28);
     transform: rotate(8deg);
   }
 }
