@@ -98,8 +98,8 @@ h1 {
   stroke-linejoin: round;
 }
 .wine-art {
-  width: 76px;
-  height: 150px;
+  width: 90px;
+  height: 84px;
   margin: 22px auto 18px;
   display: block;
   color: #fff;
@@ -183,14 +183,30 @@ h1 {
          little differently on phones).
        - --wheat is the largest width from 100px to --wheat-max that fits the
          screen height: (height - --wheat-text) / (1.2 + --wheat-low),
-         --wheat-text being about the text's height at that screen width. */
+         --wheat-text being about the text's height at that screen width.
+       - Tall screens: past --wheat-max the bottom-right cluster no longer fits
+         beside the swatches, so it moves fully below them (bottom padding
+         --wheat-low-big × --wheat) and can grow to --wheat-big-max. It
+         switches to that only when the height lets it grow past --wheat-max.
+         In the bottom padding, (--wheat - --wheat-max) × 1000 is 0 or less up
+         to --wheat-max and huge past it, so it picks the right one of the two
+         paddings. --wheat-big-max is at most 60vw, the start-screen size, so
+         the clusters never grow on opening. */
     --wheat-low: 0.6;
-    --wheat-text: 480px;
+    --wheat-text: 424px;
     --wheat-max: 170px;
-    --wheat: clamp(
-      100px,
-      (100vh - var(--wheat-text)) / (1.2 + var(--wheat-low)),
-      var(--wheat-max)
+    --wheat-low-big: 1.02;
+    --wheat-big-max: min(240px, 60vw);
+    --wheat: max(
+      clamp(
+        100px,
+        (100vh - var(--wheat-text)) / (1.2 + var(--wheat-low)),
+        var(--wheat-max)
+      ),
+      min(
+        (100vh - var(--wheat-text)) / (1.2 + var(--wheat-low-big)),
+        var(--wheat-big-max)
+      )
     );
     /* On the start screen: up to 60% of the screen width (as in the original
        drawing), smaller on short screens so the initials stay clear. */
@@ -198,7 +214,14 @@ h1 {
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-    padding: calc(var(--wheat) * 1.2) 34px calc(var(--wheat) * var(--wheat-low));
+    padding: calc(var(--wheat) * 1.2) 34px
+      max(
+        var(--wheat) * var(--wheat-low),
+        min(
+          var(--wheat) * var(--wheat-low-big),
+          (var(--wheat) - var(--wheat-max)) * 1000
+        )
+      );
     box-shadow: none;
   }
   .content {
@@ -212,7 +235,8 @@ h1 {
     font-size: 15px;
   } */
   .wine-art {
-    height: 132px;
+    width: 82px;
+    height: 76px;
     margin: 18px auto;
   }
   /* .dress-note {
@@ -232,7 +256,7 @@ h1 {
 }
 @media (max-width: 399px) {
   .card {
-    --wheat-text: 510px;
+    --wheat-text: 455px;
   }
 }
 @media (max-width: 384px) {
@@ -249,17 +273,33 @@ h1 {
 @media (max-width: 369px) {
   .card {
     --wheat-low: 1;
-    --wheat-text: 545px;
+    --wheat-text: 489px;
     --wheat-max: 170px;
+  }
+}
+@media (max-width: 359px) {
+  .card {
+    --wheat-big-max: min(220px, 60vw);
+  }
+}
+@media (max-width: 339px) {
+  .card {
+    --wheat-big-max: 170px;
   }
 }
 @supports (height: 100svh) {
   @media (max-width: 520px) {
     .card {
-      --wheat: clamp(
-        100px,
-        (100svh - var(--wheat-text)) / (1.2 + var(--wheat-low)),
-        var(--wheat-max)
+      --wheat: max(
+        clamp(
+          100px,
+          (100svh - var(--wheat-text)) / (1.2 + var(--wheat-low)),
+          var(--wheat-max)
+        ),
+        min(
+          (100svh - var(--wheat-text)) / (1.2 + var(--wheat-low-big)),
+          var(--wheat-big-max)
+        )
       );
       --wheat-cover: min(60vw, (100svh - 250px) / 1.9);
     }

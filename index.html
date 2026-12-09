@@ -21,9 +21,9 @@
     />
     <!-- ?v=N: bump N whenever a CSS or JS file changes, so phones that
          already opened the page fetch the new file instead of a cached one. -->
-    <link rel="stylesheet" href="./css/fonts.css?v=6" />
-    <link rel="stylesheet" href="./css/base.css?v=6" />
-    <link rel="stylesheet" href="./css/opening.css?v=6" />
+    <link rel="stylesheet" href="./css/fonts.css?v=7" />
+    <link rel="stylesheet" href="./css/base.css?v=7" />
+    <link rel="stylesheet" href="./css/opening.css?v=7" />
   </head>
   <body>
     <main class="card" aria-label="Детали свадебного приглашения">
@@ -63,29 +63,36 @@
           прибережём её для особенного вечера, посвящённого воспоминаниям о
           нашей свадьбе.
         </p>
+        <!-- Two wine glasses clinking. Each glass is drawn upright around its
+             rim's centre and tilted about the middle of its foot; the rims meet
+             at (60, 25), under the three short sparkle lines. -->
         <svg
           class="wine-art"
-          viewBox="0 0 100 190"
+          viewBox="17 8 86 80"
           role="img"
-          aria-label="Контур бутылки вина"
+          aria-label="Два бокала вина"
           xmlns="http://www.w3.org/2000/svg"
         >
           <g
             fill="none"
             stroke="#f1eddb"
-            stroke-width="1.35"
+            stroke-width="1.1"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <path
-              d="M39 8h22v27c0 9 4 15 10 23 7 9 10 18 10 30v78c0 10-7 15-31 15s-31-5-31-15V88c0-10 3-21 10-30 6-8 10-14 10-23V8z"
-            />
-            <path
-              d="M38 14h24M39 25h22M30 91c14 4 26 4 40 0v43c-14 4-26 4-40 0z"
-              opacity=".8"
-            />
-            <path d="M34 101h32M34 124h32M44 8V3h12v5" opacity=".75" />
-            <path d="M43 108h14M46 115h8" opacity=".7" />
+            <g transform="translate(32.4 82) rotate(14) translate(0 -62)">
+              <path d="M-13 0c-1 12 0 24 5 30 3 3.5 5.5 5 8 5s5-1.5 8-5c5-6 6-18 5-30z" />
+              <path d="M0 35v25.5M-11 62c4-2 18-2 22 0" />
+              <path d="M-13.1 13.4c8.5 1.8 17.7 1.8 26.2 0" opacity=".8" />
+              <path d="M-9.5 4c-.4 6 .3 11 2.2 15" opacity=".6" />
+            </g>
+            <g transform="translate(87.6 82) rotate(-14) scale(-1 1) translate(0 -62)">
+              <path d="M-13 0c-1 12 0 24 5 30 3 3.5 5.5 5 8 5s5-1.5 8-5c5-6 6-18 5-30z" />
+              <path d="M0 35v25.5M-11 62c4-2 18-2 22 0" />
+              <path d="M-13.1 13.4c8.5 1.8 17.7 1.8 26.2 0" opacity=".8" />
+              <path d="M-9.5 4c-.4 6 .3 11 2.2 15" opacity=".6" />
+            </g>
+            <path d="M60 19v-7.5M53.5 20.5l-3.6-4.6M66.5 20.5l3.6-4.6" opacity=".8" />
           </g>
         </svg>
         <div class="divider"></div>
@@ -111,6 +118,6 @@
         </section>
       </div>
     </main>
-    <script src="./js/main.js?v=6" defer></script>
+    <script src="./js/main.js?v=7" defer></script>
   </body>
 </html>
