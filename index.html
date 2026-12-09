@@ -12,9 +12,11 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./css/fonts.css" />
-    <link rel="stylesheet" href="./css/base.css" />
-    <link rel="stylesheet" href="./css/opening.css" />
+    <!-- ?v=N: bump N whenever a CSS or JS file changes, so phones that
+         already opened the page fetch the new file instead of a cached one. -->
+    <link rel="stylesheet" href="./css/fonts.css?v=3" />
+    <link rel="stylesheet" href="./css/base.css?v=3" />
+    <link rel="stylesheet" href="./css/opening.css?v=3" />
   </head>
   <body>
     <main class="card" aria-label="Детали свадебного приглашения">
@@ -131,6 +133,6 @@
         </section>
       </div>
     </main>
-    <script src="./js/main.js" defer></script>
+    <script src="./js/main.js?v=3" defer></script>
   </body>
 </html>
