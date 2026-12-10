@@ -14,16 +14,18 @@
     />
     <link
       rel="preload"
-      href="./fonts/atziluth.woff2"
+      href="./fonts/atziluth.woff2?v=2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <!-- ?v=N: bump N whenever a CSS or JS file changes, so phones that
-         already opened the page fetch the new file instead of a cached one. -->
-    <link rel="stylesheet" href="./css/fonts.css?v=7" />
-    <link rel="stylesheet" href="./css/base.css?v=7" />
-    <link rel="stylesheet" href="./css/opening.css?v=7" />
+         already opened the page fetch the new file instead of a cached one.
+         The same goes for a font file: its ?v= here and in css/fonts.css
+         must match, or the preloaded copy goes unused. -->
+    <link rel="stylesheet" href="./css/fonts.css?v=8" />
+    <link rel="stylesheet" href="./css/base.css?v=8" />
+    <link rel="stylesheet" href="./css/opening.css?v=8" />
   </head>
   <body>
     <main class="card" aria-label="Детали свадебного приглашения">
@@ -53,8 +55,18 @@
             fetchpriority="high"
           />
         </span>
-        <span class="monogram" aria-hidden="true">D&amp;P</span>
-        <span class="opening-hint">открыть</span>
+        <span class="cover-title">
+          <span class="monogram" aria-hidden="true">
+            <span class="monogram-line monogram-line-1">
+              <span class="name name-polina">Полина</span>
+            </span>
+            <span class="monogram-line monogram-line-2">
+              <span class="name name-amp">&amp;</span>
+              <span class="name name-dmitry">Дмитрий</span>
+            </span>
+          </span>
+          <span class="opening-hint">открыть</span>
+        </span>
       </button>
       <div class="content" id="invitation-content">
         <!-- <h1>ДЕТАЛИ</h1> -->
@@ -118,6 +130,6 @@
         </section>
       </div>
     </main>
-    <script src="./js/main.js?v=7" defer></script>
+    <script src="./js/main.js?v=8" defer></script>
   </body>
 </html>

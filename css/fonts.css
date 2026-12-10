@@ -17,13 +17,14 @@
 
 @font-face {
   font-family: "Atziluth";
-  /* Used only for the initials on the start screen. atziluth.woff2 (~10 KB)
-     holds just the capital letters A–Z and "&" from atziluth.ttf (100 KB).
-     "block" keeps the initials hidden for the moment the font takes to load
-     rather than flashing them in a fallback font. */
+  /* Used only for the couple's names on the start screen. atziluth.woff2
+     (~26 KB) is a subset of atziluth.ttf (170 KB, with Cyrillic): Latin,
+     Russian letters and punctuation. "block" keeps the names hidden for the
+     moment the font takes to load rather than flashing them in a fallback
+     font. ?v= must match the preload link in index.html. */
   src:
-    url("../fonts/atziluth.woff2") format("woff2"),
-    url("../fonts/atziluth.ttf") format("truetype");
+    url("../fonts/atziluth.woff2?v=2") format("woff2"),
+    url("../fonts/atziluth.ttf?v=2") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: block;

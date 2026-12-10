@@ -1,4 +1,4 @@
-/* Opening cover: two hand-drawn wheat clusters frame the initials, then shrink
+/* Opening cover: two hand-drawn wheat clusters frame the couple's names, then shrink
    back into the top-left and bottom-right corners when the card is opened. */
 .wheat-intro {
   position: absolute;
@@ -56,23 +56,39 @@
   top: calc(min(100%, 100vh - 24px) - var(--wheat-cover) * 1.5066 + var(--bleed));
   top: calc(min(100%, 100svh - 24px) - var(--wheat-cover) * 1.5066 + var(--bleed));
 }
-/* The couple's initials in the middle of the start screen. It is centred on
-   the card, or on the visible screen when the card is taller than it, so the
-   hint below is never below the fold. The padding keeps the P's flourish (it
-   reaches past the last letter) inside the box, so the mask used by the
-   writing animation doesn't clip it; the uneven sides keep the ink centred. */
-.monogram {
+/* The couple's names with the hint under them, in the middle of the start
+   screen: centred on the card, or on the visible screen when the card is
+   taller than it, so the hint is never below the fold. */
+.cover-title {
   position: absolute;
-  left: 0;
-  right: 0;
-  width: max-content;
-  top: calc(min(50%, 50vh - 24px) - 14px);
-  top: calc(min(50%, 50svh - 24px) - 14px);
-  margin: -0.55em auto 0;
-  padding: 0.1em 0.3em 0.1em 0.12em;
+  left: 20px;
+  right: 20px;
+  top: min(50%, 50vh - 24px);
+  top: min(50%, 50svh - 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-50%);
+}
+/* The names set as in the design (2 v.pdf): "Полина" above, "& Дмитрий"
+   below and further right, the lines interlocking (the top of "Д" rises
+   above the bottom of "Полина"), every word stretched 1.2 times wide. All
+   sizes are in em of the box's font size, which is the size of "Дмитрий";
+   the positions were fitted to the drawing in the PDF.
+
+   The box is exactly the ink of the names, 4.42em by 1.70em, so centring it
+   centres the drawing. Font size: the names are 49.5% of the card's width in
+   the PDF; 0.112 of the card's width gives that. In windows under 600px tall
+   they shrink with the height (11vh), so they and the wheat both fit. */
+.monogram {
+  position: relative;
+  display: block;
+  width: 4.4203em;
+  height: 1.7019em;
   color: #f1eddb;
   font-family: "Atziluth", "Gabriola", Georgia, serif;
-  font-size: 72px;
+  font-size: min(min(620px, 100vw - 48px) * 0.112, 11vh);
+  font-size: min(min(620px, 100vw - 48px) * 0.112, 11svh);
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
@@ -80,22 +96,60 @@
     opacity 0.4s ease,
     transform 0.7s ease;
 }
-/* A quiet cue under the initials: the word "открыть" in spaced lowercase
+/* Each line's box covers its ink with 0.15em to spare: the mask used by the
+   writing animation clips anything outside the box. */
+.monogram-line {
+  position: absolute;
+  display: block;
+}
+.monogram-line-1 {
+  left: -0.15em;
+  top: -0.15em;
+  width: 3.3495em;
+  height: 1.0932em;
+}
+.monogram-line-2 {
+  left: 0.0482em;
+  top: 0.5709em;
+  width: 4.5221em;
+  height: 1.281em;
+}
+/* Each word is placed by its pen origin (left) and the top of its line box,
+   0.75em above the baseline in this font, in its own em; then stretched from
+   its left edge. */
+.name {
+  position: absolute;
+  display: block;
+  transform: scaleX(1.2);
+  transform-origin: 0 0;
+}
+.name-polina {
+  font-size: 0.9138em;
+  left: 0.1666em;
+  top: 0.1341em;
+}
+.name-amp {
+  font-size: 0.8448em;
+  left: 0.1103em;
+  top: 0.3072em;
+}
+.name-dmitry {
+  left: 0.6113em;
+  top: 0.156em;
+}
+/* A quiet cue under the names: the word "открыть" in spaced lowercase
    letters over a short line, like an envelope's tab. text-indent matches the
    letter-spacing that follows the last letter, so the word stays centred. */
 .opening-hint {
-  position: absolute;
-  top: calc(min(50%, 50vh - 24px) + 40px);
-  top: calc(min(50%, 50svh - 24px) + 40px);
-  left: 20px;
-  right: 20px;
-  margin: 0;
+  display: block;
+  margin: 26px 0 0;
   color: #f1eddb;
   font-size: 18px;
   line-height: 1;
   letter-spacing: 0.34em;
   text-indent: 0.34em;
   text-align: center;
+  white-space: nowrap;
   opacity: 1;
   transition: opacity 0.25s ease;
 }
@@ -110,10 +164,11 @@
 }
 
 /* Start screen motion: each cluster grows in from where its stems leave the
-   card, then sways as if in a light breeze; the initials are written, then
-   the hint fades in and the line under it slowly breathes. It all stops once the card is opened (see
-   the .is-open rules below). The masks live only in the keyframes, so nothing
-   is masked once the growing has finished. */
+   card, then sways as if in a light breeze; the names are written line by
+   line, then the hint fades in and the line under it slowly breathes. It all
+   stops once the card is opened (see the .is-open rules below). The wheat
+   masks live only in the keyframes, so nothing is masked once the growing
+   has finished. */
 .corner-wheat img {
   transition: transform 0.6s ease;
 }
@@ -132,22 +187,27 @@
     wheat-sway 4.6s ease-in-out -1.6s infinite alternate both;
 }
 .opening-hint {
-  animation: hint-in 0.9s ease 1.9s backwards;
+  animation: hint-in 0.9s ease 2.5s backwards;
 }
 .opening-hint::after {
-  animation: hint-line 3.6s ease-in-out 2.8s infinite;
+  animation: hint-line 3.6s ease-in-out 3.4s infinite;
 }
-/* The initials appear left to right, as if being written, while the leaves
-   open. Only the mask is animated, not opacity, so the fade-out on tap below
-   still runs as a transition. */
-.monogram {
+/* Each line of the names appears left to right, as if being written, the
+   second starting as the first ends. Only the mask is animated, not opacity,
+   so the fade-out on tap below still runs as a transition. */
+.monogram-line {
   -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
   mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
   -webkit-mask-size: 250% 100%;
   mask-size: 250% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  animation: monogram-write 1.4s ease-in-out 0.9s both;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: monogram-write 1.1s ease-in-out 0.8s backwards;
+}
+.monogram-line + .monogram-line {
+  animation-delay: 1.6s;
 }
 @keyframes monogram-write {
   from {
@@ -227,7 +287,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .corner-wheat img,
-  .monogram {
+  .monogram-line {
     animation: none;
   }
   .opening-hint {
@@ -251,8 +311,10 @@
 .wheat-intro.is-open .opening-hint {
   opacity: 0;
 }
-.wheat-intro.is-open .monogram {
+.wheat-intro.is-open .monogram-line {
   animation: none;
+}
+.wheat-intro.is-open .monogram {
   opacity: 0;
   transform: scale(1.08);
 }
@@ -295,13 +357,15 @@
     top: calc(min(100%, 100vh) - var(--wheat-cover) * 1.5066 + var(--bleed));
     top: calc(min(100%, 100svh) - var(--wheat-cover) * 1.5066 + var(--bleed));
   }
+  .cover-title {
+    top: min(48%, 48vh);
+    top: min(48%, 48svh);
+  }
+  /* The card is the screen here. */
   .monogram {
-    top: calc(min(46%, 46vh) - 10px);
-    top: calc(min(46%, 46svh) - 10px);
-    font-size: 56px;
+    font-size: calc(100vw * 0.112);
   }
   .opening-hint {
-    top: calc(min(46%, 46vh) + 34px);
-    top: calc(min(46%, 46svh) + 34px);
+    margin-top: 20px;
   }
 }

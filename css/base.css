@@ -43,16 +43,19 @@ body {
      open and on the start screen, and how far the clusters run past the edges.
      The paddings keep the open-state clusters clear of the text (checked
      against the drawing itself, not its bounding box). In windows narrower
-     than 640px the clusters shrink with the card, and on the start screen
-     also in short windows, so the text and initials stay clear. */
+     than 640px the open-state clusters shrink with the card. On the start
+     screen they shrink in windows under 700px tall (the height term) and in
+     windows narrower than the card's full 620px (the last term, 100vw - 48px
+     being the card's width), so the names stay clear; the names themselves
+     shrink in windows under 600px tall (opening.css). */
   --wheat: min(290px, 100vw - 350px);
-  --wheat-cover: min(370px, 70px + 50vh, 100vw - 240px);
+  --wheat-cover: min(370px, 20px + 50vh, (100vw - 48px) * 0.55);
   --bleed: 8px;
   padding: 170px 76px 120px;
 }
 @supports (height: 100svh) {
   .card {
-    --wheat-cover: min(370px, 70px + 50svh, 100vw - 240px);
+    --wheat-cover: min(370px, 20px + 50svh, (100vw - 48px) * 0.55);
   }
 }
 .content {
@@ -209,7 +212,7 @@ h1 {
       )
     );
     /* On the start screen: up to 60% of the screen width (as in the original
-       drawing), smaller on short screens so the initials stay clear. */
+       drawing), smaller on short screens so the names stay clear. */
     --wheat-cover: min(60vw, (100vh - 250px) / 1.9);
     width: 100%;
     min-height: 100vh;
