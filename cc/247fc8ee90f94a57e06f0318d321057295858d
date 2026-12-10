@@ -1,0 +1,27 @@
+README.md
+  s_6a769b047eba74::t_0e3565cc7373b5 13,19-20,50,53,60,111
+css/base.css
+  s_6a769b047eba74::t_0f09d6f2a74e6f 46-50,52,58,215
+css/fonts.css
+  s_6a769b047eba74::t_0481e6d3a3f0c9 20-24,26-27
+css/opening.css
+  s_6a769b047eba74::t_db27994fca7f56 1,59-62,64-87,90-91,99-140,144-145,152,167-171,190,193,195-198,205-210,290,314,316-317,360-364,366,369
+index.html
+  s_6a769b047eba74::t_6eac916bf85e89 17,23-28,58-69,133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc247fc8ee90f94a57e06f0318d321057295858d",
+  "prompts": {},
+  "sessions": {
+    "s_6a769b047eba74": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe69ed7c-4d91-4617-aa6f-e0c5f05b813f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dzmitry Bakunovich <dzmitry.bakunovich@ventionteams.com>"
+    }
+  }
+}
