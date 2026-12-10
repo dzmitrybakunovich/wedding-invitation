@@ -1,0 +1,23 @@
+README.md
+  s_6a769b047eba74::t_e169478b40cce4 25-28
+icons/icon.svg
+  s_6a769b047eba74::t_997931faf769b3 1-17
+index.html
+  s_6a769b047eba74::t_d0d25ddf0cd009 7-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9537fff154c0957152a4b764caa8e55c7e0acefc",
+  "prompts": {},
+  "sessions": {
+    "s_6a769b047eba74": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe69ed7c-4d91-4617-aa6f-e0c5f05b813f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dzmitry Bakunovich <dzmitry.bakunovich@ventionteams.com>"
+    }
+  }
+}
