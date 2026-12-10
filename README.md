@@ -22,6 +22,10 @@ wedding-invitation-github-pages/
 ├── images/
 │   ├── wheat-top-left.webp     # Колосья в левом верхнем углу
 │   └── wheat-bottom-right.webp # Колосья в правом нижнем углу
+├── icons/
+│   ├── icon.svg            # Иконка вкладки (колосок)
+│   ├── favicon.ico         # Та же иконка для старых браузеров (16, 32, 48 px)
+│   └── apple-touch-icon.png # Иконка на экране «Домой» iPhone (180 px)
 ├── .nojekyll
 └── README.md
 ```
